@@ -147,7 +147,8 @@ a.path:hover{border-color:var(--ink)}
 .case>p a,.about-body p a,.faq details p a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:3px;transition:color .2s}
 .case>p a:hover,.about-body p a:hover,.faq details p a:hover{color:var(--accent)}
 
-/* automation: the JXR staff app, beside a sample timesheet that shows the math the app does */
+/* automation: JXR's productivity app, beside a sample task list (the tags mirror the app's own:
+   recurring, assigned, priority, due today, waiting on another task) */
 .auto{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:start}
 .auto-case .meta{margin:0}
 .auto-case h3{font:800 clamp(32px,3vw,42px)/1.05 var(--serif);margin:6px 0 14px}
@@ -160,15 +161,20 @@ a.path:hover{border-color:var(--ink)}
 .sheet-title span{display:block;font:400 14px/1.4 var(--sans);color:var(--muted);margin-top:4px}
 .sheet-status{margin:0;display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);font:700 13px/1 var(--sans);white-space:nowrap}
 .sheet-status::before{content:"";width:9px;height:5px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:translateY(-2px) rotate(-45deg)}
-.sheet table{width:100%;border-collapse:collapse;font-variant-numeric:lining-nums tabular-nums}
-.sheet th,.sheet td{padding:11px 8px;text-align:right;border-bottom:1px solid #EEE9DF;font-size:16px;line-height:1.2}
-.sheet thead th{font:700 12px/1.2 var(--sans);color:var(--muted);padding-top:0;border-bottom-color:var(--rule)}
-.sheet th:first-child{text-align:left;padding-left:0}
-.sheet th:last-child,.sheet td:last-child{padding-right:0}
-.sheet tbody th{font-weight:700}
-.sheet .nil{color:#B5AE9F}
-.sheet .ot{color:var(--accent);font-weight:700}
-.sheet tfoot th,.sheet tfoot td{border-bottom:0;border-top:2px solid var(--ink);font-weight:700;padding-bottom:0}
+.tasks{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.tasks li{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:13px 0 13px 34px;border-bottom:1px solid #EEE9DF;font-size:16px;line-height:1.3}
+.tasks li::before{content:"";position:absolute;left:0;top:14px;width:20px;height:20px;border:1.5px solid #CFC6B5;border-radius:50%}
+.tasks li.done::before{background:var(--ink);border-color:var(--ink)}
+.tasks li.done::after{content:"";position:absolute;left:6px;top:22px;width:8px;height:4px;border-left:2px solid var(--paper);border-bottom:2px solid var(--paper);transform:rotate(-45deg)}
+.tasks li.done .t-name{color:var(--muted);text-decoration:line-through;text-decoration-color:#B5AE9F}
+.t-name{flex:1 1 auto;min-width:0}
+.t-tags{display:flex;flex-wrap:wrap;gap:6px}
+.t-tags i{font:700 12px/1 var(--sans);font-style:normal;padding:6px 9px;border:1px solid var(--rule);border-radius:999px;background:var(--paper);color:var(--ink-2);white-space:nowrap}
+.t-tags i.hi{background:#fff;border-color:var(--accent);color:var(--accent)}
+.t-tags i.due{background:var(--accent);border-color:var(--accent);color:#fff}
+.t-tags i.wait{background:#fff;border-style:dashed;color:var(--muted)}
+.sheet-foot{margin:16px 0 0;font-size:14px;color:var(--muted)}
+.sheet-foot b{color:var(--ink)}
 .sheet figcaption{margin:14px 4px 0;font-size:14px;line-height:1.5;color:var(--muted);text-wrap:pretty}
 .auto-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px 48px;margin-top:clamp(48px,6vw,80px);padding-top:32px;border-top:1px solid var(--rule)}
 .auto-foot p{margin:0;color:var(--ink-2);max-width:62ch}
@@ -334,8 +340,7 @@ address strong{display:block;color:var(--paper);font:800 24px/1.2 var(--serif);m
   .case.sm .meta{margin:0;align-self:end;font-size:12px}
   .case.sm h3{font-size:21px;margin:4px 0 0;align-self:start}
   .case.sm>p:not(.meta),.case.sm .chips{display:none}
-  .sheet th,.sheet td{padding:10px 5px;font-size:15px}
-  .sheet thead th{font-size:11px}
+  .tasks li{font-size:15px}
   .path{font-size:12px;padding:7px 12px}
   .sync{grid-template-columns:1fr}
   .channels{display:flex;flex-wrap:wrap;gap:8px}
@@ -350,7 +355,6 @@ address strong{display:block;color:var(--paper);font:800 24px/1.2 var(--serif);m
 }
 @media (max-width:380px){
   .sheet-card{padding:16px 14px}
-  .sheet th,.sheet td{padding:9px 3px;font-size:14px}
   .sheet-title{font-size:21px}
 }
 @media (prefers-reduced-motion:reduce){
