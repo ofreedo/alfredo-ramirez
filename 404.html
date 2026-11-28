@@ -7,17 +7,23 @@
 <meta name="robots" content="noindex">
 <script>
   // The site shows section addresses like arconsultingwebsites.com/services. Those sections live on
-  // the homepage, so a typed address jumps there instead of dead-ending. (/hospitality is a real page.)
+  // the homepage, so a typed address jumps there instead of dead-ending. Names that start with a slash
+  // are other words for the real pages (/hospitality, /testing, /migration, /es, /privacy).
   (function () {
-    var map = { services: 'services', work: 'work', automation: 'automation', apps: 'automation', about: 'about', faq: 'faq', contact: 'contact', process: 'faq' };
+    var map = { services: 'services', work: 'work', automation: 'automation', apps: 'automation', about: 'about', faq: 'faq', contact: 'contact', process: 'faq',
+      qa: '/testing/', test: '/testing/', tests: '/testing/', accessibility: '/testing/', review: '/testing/',
+      migrate: '/migration/', move: '/migration/', moving: '/migration/',
+      espanol: '/es/', 'español': '/es/', spanish: '/es/', contacto: '/es/#contacto', privacidad: '/privacy/#es' };
     var key = location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
-    if (map[key]) location.replace('/#' + map[key]);
+    try { key = decodeURIComponent(key); } catch (e) {}
+    var to = map[key];
+    if (to) location.replace(to.charAt(0) === '/' ? to : '/#' + to);
   })();
 </script>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/css/style.css?v=11">
+<link rel="stylesheet" href="/css/style.css?v=12">
 </head>
 <body>
 <header class="bar" id="bar">
@@ -42,6 +48,6 @@
   <p class="sub">Try the <a href="/">homepage</a>, <a href="/#work">recent work</a>, or <a href="/hospitality/">booking systems for lodging</a>.</p>
 </main>
 <script>document.getElementById('nf-path').textContent = decodeURIComponent(location.pathname.replace(/^\//, '')).slice(0, 40);</script>
-<script src="/js/main.js?v=3" defer></script>
+<script src="/js/main.js?v=4" defer></script>
 </body>
 </html>

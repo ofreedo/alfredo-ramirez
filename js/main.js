@@ -15,7 +15,7 @@
     btn.addEventListener('click', function () {
       var status = btn.parentNode.querySelector('.copied');
       navigator.clipboard.writeText(btn.dataset.copy).then(function () {
-        status.textContent = 'Copied';
+        status.textContent = btn.getAttribute('data-copied') || 'Copied';
         setTimeout(function () { status.textContent = ''; }, 2000);
       });
     });
@@ -67,10 +67,11 @@
   var menuBtn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu');
   if (menuBtn && menu) {
+    var menuLabel = menuBtn.textContent, closeLabel = menuBtn.getAttribute('data-close') || 'Close';
     var setMenu = function (open) {
       menu.hidden = !open;
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? 'Close' : 'Menu';
+      menuBtn.textContent = open ? closeLabel : menuLabel;
       document.body.classList.toggle('menu-open', open);
       if (open) { var first = menu.querySelector('a'); if (first) first.focus(); }
     };
@@ -82,4 +83,103 @@
     var wide = window.matchMedia('(min-width: 1025px)');
     if (wide.addEventListener) wide.addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
+
+  // Inquiry form. With a Formspree address as its action it sends in the page and shows the thank-you
+  // note; with a mailto: action it opens the visitor's email app with the message written out. Without
+  // JavaScript the browser's own required/email checks and the plain action do the job. Messages come
+  // from data- attributes, so the English and Spanish forms share this code.
+  var form = document.querySelector('[data-inquiry]');
+  if (form) {
+    form.setAttribute('novalidate', '');
+    var statusEl = form.querySelector('.form-status');
+    var done = document.getElementById(form.id + '-done');
+    var submit = form.querySelector('[type="submit"]');
+    var needed = form.querySelectorAll('[data-required]');
+    var looksLikeEmail = function (v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); };
+    var check = function (el) {
+      var v = el.value.trim(), msg = '';
+      if (!v) msg = el.getAttribute('data-required');
+      else if (el.type === 'email' && !looksLikeEmail(v)) msg = el.getAttribute('data-format');
+      var err = document.getElementById(el.id + '-err');
+      if (err) err.textContent = msg;
+      if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+      return !msg;
+    };
+    needed.forEach(function (el) {
+      el.addEventListener('input', function () { if (el.hasAttribute('aria-invalid')) check(el); });
+      el.addEventListener('blur', function () { if (el.value.trim()) check(el); });
+    });
+    var say = function (text, bad) {
+      statusEl.textContent = text || '';
+      statusEl.classList.toggle('bad', !!bad);
+    };
+    var labelOf = function (el) {
+      var l = el.closest('fieldset') ? el.closest('fieldset').querySelector('legend') : form.querySelector('label[for="' + el.id + '"]');
+      if (!l) return el.name;
+      var c = l.cloneNode(true), o = c.querySelector('.opt');
+      if (o) o.remove();
+      return c.textContent.trim();
+    };
+    // [name, label, value] for each filled field, in form order; the service boxes become one line
+    var filled = function () {
+      var out = [], picks = [], at = -1, first = null;
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!el.name || el.type === 'submit' || el.type === 'hidden' || el.name === '_gotcha') return;
+        if (el.type === 'checkbox') {
+          if (at < 0) { at = out.length; out.push(null); first = el; }
+          if (el.checked) picks.push(el.value);
+          return;
+        }
+        var v = el.value.trim();
+        if (v) out.push([el.name, labelOf(el), v]);
+      });
+      if (at >= 0) out[at] = picks.length ? [first.name, labelOf(first), picks.join(', ')] : null;
+      return out.filter(Boolean);
+    };
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = [];
+      needed.forEach(function (el) { if (!check(el)) bad.push(el); });
+      if (bad.length) { say(''); bad[0].focus(); return; }
+      var action = form.getAttribute('action') || '';
+      var subject = form.querySelector('[name="_subject"]').value;
+      var list = filled();
+      if (/^mailto:/i.test(action)) {
+        var to = action.slice(7).split('?')[0];
+        var body = list.map(function (f) { return f[1] + ': ' + f[2]; }).join('\n');
+        window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        say(form.getAttribute('data-mailto'));
+        return;
+      }
+      var data = new FormData();
+      list.forEach(function (f) { data.append(f[0], f[2]); });
+      form.querySelectorAll('input[type="hidden"], [name="_gotcha"]').forEach(function (h) { if (h.value) data.append(h.name, h.value); });
+      submit.disabled = true;
+      form.setAttribute('aria-busy', 'true');
+      say(form.getAttribute('data-sending'));
+      fetch(action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          say('');
+          form.hidden = true;
+          if (done) { done.hidden = false; done.focus(); }
+        })
+        .catch(function () {
+          say(form.getAttribute('data-failed'), true);
+          statusEl.focus();
+        })
+        .then(function () {
+          submit.disabled = false;
+          form.removeAttribute('aria-busy');
+        });
+    });
+  }
+
+  // Links that offer a service (a free review, a move) tick its box in the form they lead to.
+  document.querySelectorAll('[data-pick]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      var box = document.querySelector('[data-inquiry] [data-key="' + a.getAttribute('data-pick') + '"]');
+      if (box) box.checked = true;
+    });
+  });
 })();
