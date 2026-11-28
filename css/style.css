@@ -26,11 +26,13 @@ h1,h2,h3{font-weight:400}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 
 /* header: a sticky bar that works like the browser's address bar. The pill shows the address of
-   the section in view (main.js updates it from each section's data-path). Up to 1024px wide the
-   links move into a Menu sheet. No shrinking, hiding, or blur: the bar just stays put. */
+   the section in view (main.js updates it from each section's data-path). Below 1080px the links
+   move into a Menu sheet. With Testing in the bar, the homepage's full address and every link fit
+   from 1080px, and the widest bar (hospitality's "Book a free call") keeps 25px spare once other
+   pages show their full address at 1200px (measured). No shrinking, hiding, or blur. */
 .bar{position:sticky;top:0;z-index:30;background:var(--paper);transition:box-shadow .2s}
 .bar.scrolled{box-shadow:0 1px 0 var(--rule)}
-.bar-in{display:flex;align-items:center;gap:20px;height:68px}
+.bar-in{display:flex;align-items:center;gap:16px;height:68px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .mono{width:40px;height:40px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 13px/1 var(--serif);letter-spacing:.02em;flex:none}
 .brand-name{font:800 18px/1 var(--serif);letter-spacing:-.005em}
@@ -40,7 +42,7 @@ h1,h2,h3{font-weight:400}
 .where b{color:var(--accent);margin:0 1px}
 .where.root b{display:none}
 .where svg{width:11px;height:11px;margin-right:8px;fill:none;stroke:var(--muted);stroke-width:1.6;stroke-linecap:round;flex:none}
-.nav{display:flex;align-items:center;gap:24px;flex:none}
+.nav{display:flex;align-items:center;gap:20px;flex:none}
 .nav a{font:700 15px/1 var(--sans);color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
 .nav a:hover{color:var(--ink)}
 .nav a[aria-current]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -54,18 +56,20 @@ h1,h2,h3{font-weight:400}
 .menu nav a{font:800 34px/1.1 var(--serif);color:var(--ink);text-decoration:none;padding:16px 0;border-bottom:1px solid var(--rule)}
 .menu nav a[aria-current]{color:var(--accent)}
 .menu nav a.menu-cta{color:var(--accent)}
+.menu-lang{margin:24px 0 0;font:700 18px/1.3 var(--sans)}
+.menu-lang a{color:var(--ink);text-decoration-color:var(--accent);text-underline-offset:4px}
 .menu-mail{margin:24px 0 0;font-size:16px;color:var(--ink-2)}
 body.menu-open{overflow:hidden}
 [id]{scroll-margin-top:84px}
 .top{display:flex;align-items:center;justify-content:space-between;padding-top:22px;padding-bottom:22px}
-@media (max-width:1180px){.where:not(.root) .where-dom,.where:not(.root) svg{display:none}}
-@media (max-width:1024px){
+@media (max-width:1199.98px){.where:not(.root) .where-dom,.where:not(.root) svg{display:none}}
+@media (max-width:1079.98px){
   .bar-in{height:56px;gap:12px}
   .nav{display:none}
   .menu-btn{display:inline-flex}
   [id]{scroll-margin-top:68px}
 }
-@media (min-width:1025px){.menu{display:none!important}}
+@media (min-width:1080px){.menu{display:none!important}}
 @media (max-width:520px){.brand-name{display:none}}
 
 /* buttons */
