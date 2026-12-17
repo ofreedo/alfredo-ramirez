@@ -344,6 +344,12 @@ address strong{display:block;color:var(--paper);font:800 24px/1.2 var(--serif);m
 .field{display:grid;gap:8px;align-content:start;min-width:0;margin:0;padding:0;border:0}
 .field label,.field legend{font:700 15px/1.35 var(--sans);color:var(--paper);padding:0}
 .field legend{margin-bottom:12px}
+/* Fieldsets are plain blocks, not grids: iPadOS 17 before 17.5 could lay the legend of a grid fieldset out one word per line.
+   The legend floats at full width (Bootstrap's reboot does the same); its 12px bottom margin is the gap, because clearance
+   swallows the next element's top margin. */
+fieldset.field{display:block}
+fieldset.field>legend{float:left;width:100%;margin:0 0 12px}
+fieldset.field>legend+*{clear:left}
 .opt{font-weight:400;color:#A9A396}
 .hint{margin:-2px 0 0;font-size:14px;line-height:1.45;color:#A9A396}
 .field input:not([type="checkbox"]),.field select,.field textarea{width:100%;margin:0;font:400 17px/1.4 var(--sans);color:var(--ink);background:var(--paper);border:2px solid var(--paper);border-radius:10px;padding:12px 14px;-webkit-appearance:none;appearance:none}
