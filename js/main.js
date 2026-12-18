@@ -1,3 +1,17 @@
+/* a link to a FAQ answer (#faq-own) opens that <details> as well as scrolling to it */
+(function () {
+  function openTarget(hash) {
+    var id = (hash || location.hash).slice(1), el = id && document.getElementById(id);
+    if (el && el.tagName === 'DETAILS') el.open = true;
+  }
+  window.addEventListener('hashchange', function () { openTarget(); });
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]');
+    if (a) openTarget(a.getAttribute('href'));
+  });
+  openTarget();
+})();
+
 (function () {
   var items = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
