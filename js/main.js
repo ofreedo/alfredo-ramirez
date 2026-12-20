@@ -1,3 +1,8 @@
+/* dated notes (the winter special) take themselves down once their data-until time has passed */
+document.querySelectorAll('[data-until]').forEach(function (el) {
+  if (Date.now() >= Date.parse(el.getAttribute('data-until'))) el.remove();
+});
+
 /* a link to a FAQ answer (#faq-own) opens that <details> as well as scrolling to it */
 (function () {
   function openTarget(hash) {
@@ -189,11 +194,14 @@
     });
   }
 
-  // Links that offer a service (a free review, a move) tick its box in the form they lead to.
+  // Links that offer a service (a free review, a move) tick its box in the form they lead to. A
+  // data-note (the winter special) also starts the message, if the visitor hasn't written one yet.
   document.querySelectorAll('[data-pick]').forEach(function (a) {
     a.addEventListener('click', function () {
       var box = document.querySelector('[data-inquiry] [data-key="' + a.getAttribute('data-pick') + '"]');
       if (box) box.checked = true;
+      var note = a.getAttribute('data-note'), msg = document.querySelector('[data-inquiry] textarea');
+      if (note && msg && !msg.value.trim()) msg.value = note;
     });
   });
 })();

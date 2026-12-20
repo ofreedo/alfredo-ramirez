@@ -105,6 +105,12 @@ a.path:hover{border-color:var(--ink)}
 .sub a{text-decoration-color:var(--accent);text-underline-offset:3px}
 .sub a:hover{color:var(--accent)}
 .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+/* winter special under the hero buttons; main.js takes it down once its data-until time has passed */
+.promo{display:flex;align-items:flex-start;gap:10px;margin:22px 0 0;color:var(--ink-2);font-size:16px;line-height:1.5}
+.promo .flake{flex:none;width:18px;height:18px;margin-top:3px;fill:none;stroke:var(--accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.promo b{color:var(--ink)}
+.promo a{color:var(--ink);font-weight:700;text-decoration-color:var(--accent);text-underline-offset:3px;white-space:nowrap}
+.promo a:hover{color:var(--accent)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes nudge{from{transform:translateY(12px)}to{transform:none}}
 .hero-copy>*{animation:rise .8s var(--ease) both}
