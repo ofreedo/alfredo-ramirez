@@ -99,7 +99,7 @@ document.querySelectorAll('[data-until]').forEach(function (el) {
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && !menu.hidden) { setMenu(false); menuBtn.focus(); }
     });
-    var wide = window.matchMedia('(min-width: 1080px)');
+    var wide = window.matchMedia('(min-width: 1200px)');
     if (wide.addEventListener) wide.addEventListener('change', function (m) { if (m.matches) setMenu(false); });
   }
 
