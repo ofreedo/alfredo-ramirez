@@ -3,6 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics: GA4 property "A.R. Consulting website" (A.R. Consulting account), stream
+     "A.R. Consulting website", Measurement ID G-JCCFCRH0HW. Loads only on the live domain and never inside a
+     frame, so local previews send nothing. Opening any page with ?ga=off stops counting that browser (our own
+     visits); ?ga=on undoes it. js/main.js adds the inquiry, email and offer-button events; privacy/index.html
+     describes them. Same tag on every page. -->
+<script>
+  (function () {
+    var id = "G-JCCFCRH0HW";
+    if (location.hostname !== "arconsultingwebsites.com" || window.top !== window) return;
+    try {
+      if (/[?&]ga=off(&|$)/.test(location.search)) localStorage.setItem("arc-no-ga", "1");
+      if (/[?&]ga=on(&|$)/.test(location.search)) localStorage.removeItem("arc-no-ga");
+      if (localStorage.getItem("arc-no-ga")) return;
+    } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", id);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.appendChild(s);
+  })();
+</script>
 <title>How we test websites before launch | A.R. Consulting, Napa CA</title>
 <meta name="description" content="Every site we build is checked on real phones and in Safari and Chrome before launch. We also review sites you already have: a free review, a full health review, or an accessibility review.">
 <link rel="canonical" href="https://arconsultingwebsites.com/testing/">
@@ -282,6 +306,6 @@
   </footer>
 </section>
 </main>
-<script src="../js/main.js?v=8" defer></script>
+<script src="../js/main.js?v=9" defer></script>
 </body>
 </html>

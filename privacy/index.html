@@ -3,6 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics: GA4 property "A.R. Consulting website" (A.R. Consulting account), stream
+     "A.R. Consulting website", Measurement ID G-JCCFCRH0HW. Loads only on the live domain and never inside a
+     frame, so local previews send nothing. Opening any page with ?ga=off stops counting that browser (our own
+     visits); ?ga=on undoes it. js/main.js adds the inquiry, email and offer-button events; privacy/index.html
+     describes them. Same tag on every page. -->
+<script>
+  (function () {
+    var id = "G-JCCFCRH0HW";
+    if (location.hostname !== "arconsultingwebsites.com" || window.top !== window) return;
+    try {
+      if (/[?&]ga=off(&|$)/.test(location.search)) localStorage.setItem("arc-no-ga", "1");
+      if (/[?&]ga=on(&|$)/.test(location.search)) localStorage.removeItem("arc-no-ga");
+      if (localStorage.getItem("arc-no-ga")) return;
+    } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", id);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.appendChild(s);
+  })();
+</script>
 <title>Privacy · A.R. Consulting</title>
 <meta name="description" content="What arconsultingwebsites.com collects, who else handles it, and how to see or delete what you've sent.">
 <link rel="canonical" href="https://arconsultingwebsites.com/privacy/">
@@ -40,19 +64,21 @@
 <main id="main">
 <section class="doc wrap" id="top" data-path="privacy">
   <h1 class="headline">What this site collects, and what we do with it.</h1>
-  <p class="updated">Last updated December 17, 2026</p>
+  <p class="updated">Last updated December 29, 2026</p>
   <div class="doc-body">
-    <h2>What we collect</h2>
-    <p>Only what you send us. That's what you type into the contact form (your name, business name, email address, website address, the services you're interested in, a budget if you choose one, and your message), or what you write in an email to us.</p>
+    <h2>What you send us</h2>
+    <p>What you type into the contact form (your name, business name, email address, website address, the services you're interested in, a budget if you choose one, and your message), or what you write in an email to us.</p>
 
-    <h2>What we don't collect</h2>
-    <p>This site doesn't use cookies, analytics, or ad trackers. It doesn't follow you over time or across other websites, and it doesn't let anyone else do that. Because there's no tracking, a browser's Do Not Track setting doesn't change anything here.</p>
+    <h2>Visit statistics</h2>
+    <p>We use Google Analytics to see how people find and use this site, so we can make it better. It counts the pages you view, how far you scroll, the links you follow to other sites, and the general area, device, and browser you're using. We also count a few actions of our own: sending the contact form (which service boxes you ticked, not what you wrote or your contact details), tapping an email link, and tapping a button like "Ask for a quote" or "Ask for your free review."</p>
+    <p>Google Analytics sets cookies in your browser (named <code>_ga</code>, kept for up to 2 years) to tell one visit from the next. Details tied to your browser are deleted 14 months after your last visit; overall totals stay. We don't use them for advertising, we don't turn on Google's ad features, and we can't see who you are from them. Google is a separate company: it may collect information about your visit here and on other sites that use its services, and uses it under <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">its own rules for sites that use its services</a>.</p>
+    <p>To be left out, you can block cookies or use Google's <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">opt-out browser add-on</a>. This site doesn't respond to a browser's Do Not Track setting.</p>
 
     <h2>Who else handles it</h2>
-    <p>Messages from the contact form are delivered to our email by Formspree (<a href="https://formspree.io/legal/privacy-policy" rel="noopener">Formspree's privacy policy</a>). Our email is Gmail, so messages are stored by Google. The site itself is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security, whether or not they use the form.</p>
+    <p>Messages from the contact form are delivered to our email by Formspree (<a href="https://formspree.io/legal/privacy-policy" rel="noopener">Formspree's privacy policy</a>). Our email is Gmail, so messages are stored by Google. Visit statistics are collected by Google Analytics. The site itself is hosted on GitHub Pages, and GitHub logs visitors' IP addresses for security, whether or not they use the form.</p>
 
     <h2>How we use it</h2>
-    <p>Only to reply to you and to keep a record of our conversation about your project. We don't sell it, share it for marketing, or add you to a mailing list.</p>
+    <p>Messages: only to reply to you and to keep a record of our conversation about your project. Statistics: only to understand how the site is used. We don't sell either, share them for marketing, or add you to a mailing list.</p>
 
     <h2>Seeing or deleting what you sent</h2>
     <p>Email us at <a href="mailto:arconsultingwebsites@gmail.com?subject=Privacy">arconsultingwebsites@gmail.com</a> and we'll tell you what we have from you, correct it, or delete it.</p>
@@ -62,7 +88,7 @@
 
     <div class="es" id="es" lang="es">
       <h2>Resumen en español</h2>
-      <p>Este sitio solo guarda lo que usted nos envía por el formulario o por correo, y lo usamos solo para responderle. No usa cookies, ni estadísticas, ni rastreadores de anuncios. Formspree entrega los mensajes del formulario a nuestro correo de Gmail, y GitHub, que aloja el sitio, registra las direcciones IP de los visitantes por seguridad. Para ver, corregir o borrar lo que nos envió, escríbanos a <a href="mailto:arconsultingwebsites@gmail.com?subject=Privacidad">arconsultingwebsites@gmail.com</a>.</p>
+      <p>Lo que usted nos envía por el formulario o por correo lo usamos solo para responderle. Para ver cómo se usa el sitio, usamos Google Analytics: cuenta las páginas que visita, hasta dónde baja, los enlaces que sigue, su zona general, su aparato y su navegador, y también cuándo envía el formulario (solo qué servicios marcó, no lo que escribió ni sus datos) o toca un botón o un enlace de correo. Pone cookies en su navegador (<code>_ga</code>, hasta 2 años); los datos ligados a su navegador se borran 14 meses después de su última visita, y solo quedan los totales. No usamos nada de esto para anuncios. Para quedar fuera, bloquee las cookies o use el <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">complemento de Google para no ser contado</a>. Formspree entrega los mensajes del formulario a nuestro correo de Gmail, y GitHub, que aloja el sitio, registra las direcciones IP de los visitantes por seguridad. Para ver, corregir o borrar lo que nos envió, escríbanos a <a href="mailto:arconsultingwebsites@gmail.com?subject=Privacidad">arconsultingwebsites@gmail.com</a>.</p>
     </div>
   </div>
 </section>
@@ -72,6 +98,6 @@
   <nav class="foot-nav" aria-label="More pages"><a href="/testing/">How we test</a><a href="/migration/">Moving your website</a><a href="/hospitality/">Hospitality</a><a href="/es/" lang="es" hreflang="es">En español</a><a href="/privacy/" aria-current="page">Privacy</a><a href="https://dashboard.arconsultingwebsites.com/">Client login</a></nav>
   <span>Designed &amp; built by A.R. Consulting</span>
 </footer>
-<script src="../js/main.js?v=8" defer></script>
+<script src="../js/main.js?v=9" defer></script>
 </body>
 </html>

@@ -17,6 +17,32 @@ document.querySelectorAll('[data-until]').forEach(function (el) {
   openTarget();
 })();
 
+/* Visit statistics. The Google tag (GA4 G-JCCFCRH0HW) in each page's <head> defines window.gtag only on the live
+   domain, and not for browsers opted out with ?ga=off, so previews send nothing. Page views, scrolls and outbound
+   clicks are counted by Google itself; this adds what it can't see: an inquiry sent (generate_lead), an email link
+   tapped (click_to_email) and the buttons that offer something (cta_click: the free review, the winter special,
+   an app). Email addresses and what visitors type never go to Google. privacy/index.html describes all of this;
+   keep the two in step. */
+var track = function (name, params) {
+  if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+};
+(function () {
+  var where = function (el) {
+    return el.closest('.bar') ? 'header' : el.closest('.menu') ? 'menu' : el.closest('.foot') ? 'footer'
+      : (el.closest('section[id]') || {}).id || 'page';
+  };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    if (/^mailto:/i.test(a.getAttribute('href'))) track('click_to_email', { link_location: where(a), link_text: 'email' });
+    else if (a.hasAttribute('data-pick')) track('cta_click', {
+      link_location: where(a),
+      link_text: a.textContent.replace(/\s+/g, ' ').trim().slice(0, 80),
+      offer: a.closest('.promo') ? 'winter_special' : a.getAttribute('data-pick')
+    });
+  }, true);
+})();
+
 (function () {
   var items = document.querySelectorAll('[data-reveal]');
   if ('IntersectionObserver' in window) {
@@ -163,7 +189,14 @@ document.querySelectorAll('[data-until]').forEach(function (el) {
       var action = form.getAttribute('action') || '';
       var subject = form.querySelector('[name="_subject"]').value;
       var list = filled();
+      // which service boxes were ticked (their short keys), never the visitor's words or contact details
+      var lead = {
+        form_language: document.documentElement.lang || 'en',
+        services: Array.prototype.map.call(form.querySelectorAll('[data-key]:checked'), function (b) { return b.getAttribute('data-key'); }).join(',') || 'none',
+        method: /^mailto:/i.test(action) ? 'email_app' : 'form'
+      };
       if (/^mailto:/i.test(action)) {
+        track('generate_lead', lead);
         var to = action.slice(7).split('?')[0];
         var body = list.map(function (f) { return f[1] + ': ' + f[2]; }).join('\n');
         window.location.href = 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
@@ -179,6 +212,7 @@ document.querySelectorAll('[data-until]').forEach(function (el) {
       fetch(action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
+          track('generate_lead', lead);
           say('');
           form.hidden = true;
           if (done) { done.hidden = false; done.focus(); }

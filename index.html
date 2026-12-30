@@ -3,6 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Google Analytics: GA4 property "A.R. Consulting website" (A.R. Consulting account), stream
+     "A.R. Consulting website", Measurement ID G-JCCFCRH0HW. Loads only on the live domain and never inside a
+     frame, so local previews send nothing. Opening any page with ?ga=off stops counting that browser (our own
+     visits); ?ga=on undoes it. js/main.js adds the inquiry, email and offer-button events; privacy/index.html
+     describes them. Same tag on every page. -->
+<script>
+  (function () {
+    var id = "G-JCCFCRH0HW";
+    if (location.hostname !== "arconsultingwebsites.com" || window.top !== window) return;
+    try {
+      if (/[?&]ga=off(&|$)/.test(location.search)) localStorage.setItem("arc-no-ga", "1");
+      if (/[?&]ga=on(&|$)/.test(location.search)) localStorage.removeItem("arc-no-ga");
+      if (localStorage.getItem("arc-no-ga")) return;
+    } catch (e) {}
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", id);
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+    document.head.appendChild(s);
+  })();
+</script>
 <title>Alfredo Ramirez · A.R. Consulting | Web design, SEO &amp; Google Ads, Napa CA</title>
 <meta name="description" content="A.R. Consulting designs, builds, and grows websites for businesses: web design and development, graphic design, copywriting, SEO, Google Ads, website care, Cloudbeds booking systems for lodging, and custom apps that replace paperwork. Napa, California.">
 <link rel="canonical" href="https://arconsultingwebsites.com/">
@@ -69,7 +93,7 @@
   </figure>
   </div>
   <ul class="proof" aria-label="A.R. Consulting at a glance">
-    <li><b>19 live sites</b>From Napa to San Diego</li>
+    <li><b>20 live sites</b>From Napa to San Diego</li>
     <li><b>Since 2011</b>Building websites</li>
     <li><b>Tested</b>On real phones before every launch</li>
     <li><b>Yours</b>The code is yours once it's paid</li>
@@ -213,7 +237,7 @@
         </div>
       </article>
     </div>
-    <h3 class="more-head" data-reveal>Sixteen more live sites, from Napa to San Diego.</h3>
+    <h3 class="more-head" data-reveal>Seventeen more live sites, from Napa to San Diego.</h3>
     <div class="cases">
       <article class="case" id="railway-inn" data-reveal>
         <a class="frame" href="https://www.napavalleyrailwayinn.com" target="_blank" rel="noopener">
@@ -234,6 +258,16 @@
         <h3>SV Canton Restaurant</h3>
         <p>A new site for the Leung family's Cantonese and Szechuan restaurant. The homepage lights the dining room's own lanterns as you scroll, and the menu, weekday lunch plates, happy hour, and online ordering are each a tap away.</p>
         <ul class="chips"><li>New website</li><li>Menu</li><li>Online ordering</li><li>Custom domain</li></ul>
+      </article>
+      <article class="case" id="sonoma-farmhouse" data-reveal>
+        <a class="frame" href="https://www.farmhouse-sonoma.com" target="_blank" rel="noopener">
+          <span class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mock-url">farmhouse-sonoma.com</span></span>
+          <img src="assets/work/sonoma-farmhouse.jpg" srcset="assets/work/sonoma-farmhouse-800.jpg 800w, assets/work/sonoma-farmhouse.jpg 1440w" sizes="(max-width: 900px) 92vw, 560px" width="1440" height="900" loading="lazy" alt="Homepage of Sonoma Valley Farmhouse: the restaurant's logo over its dining room, with set tables under warm hanging lamps">
+        </a>
+        <p class="meta">Sonoma, CA · Restaurant</p>
+        <h3>Sonoma Valley Farmhouse</h3>
+        <p>A farmhouse restaurant on the Sonoma Highway. The homepage lights up whichever meal is being served right now: brunch, happy hour, or dinner. The farms on the menu hang as crate labels on a clothesline, and the menus that used to be PDFs are now pages you can read on a phone.</p>
+        <ul class="chips"><li>Redesign</li><li>Menus</li><li>Private events</li><li>Custom domain</li></ul>
       </article>
       <article class="case" id="roman-holiday" data-reveal>
         <a class="frame" href="https://romanholidaygelato.com" target="_blank" rel="noopener">
@@ -275,7 +309,7 @@
         <p>A Napa family company since 1961. The homepage pairs the crew's own project photos with a four-field estimate form, and the materials page prices the yard's soil, rock, bark, flagstone, and sod, with a calculator for how much to order and the delivery fees.</p>
         <ul class="chips"><li>Redesign</li><li>Estimate form</li><li>Materials calculator</li><li>Custom domain</li></ul>
       </article>
-      <article class="case wide" id="paul-wagner" data-reveal>
+      <article class="case" id="paul-wagner" data-reveal>
         <a class="frame" href="https://www.paulwagnerwine.com" target="_blank" rel="noopener">
           <span class="mock-bar"><span class="dots"><i></i><i></i><i></i></span><span class="mock-url">paulwagnerwine.com</span></span>
           <img src="assets/work/paul-wagner.jpg" srcset="assets/work/paul-wagner-800.jpg 800w, assets/work/paul-wagner.jpg 1440w" sizes="(max-width: 900px) 92vw, 560px" width="1440" height="900" loading="lazy" alt="Homepage of Paul Wagner: his name in large type beside his portrait, above a timeline that starts in 1986">
@@ -474,7 +508,7 @@
         <h2 class="h2">Before you email us.</h2>
       </div>
       <div class="faq" data-reveal>
-        <details><summary>What kinds of businesses do you work with?</summary><p>Any business that needs customers to find it and trust it online. So far that includes a restaurant, a café, a deli, a paletería, a gelato shop, and a cheesecake baker; a salon and spa; a massage collective; a makeup artist; an inn and a lodge; two contractors and a landscaper; a Realtor; a shore-fishing business; a clothing brand; an author; and a wine educator.</p></details>
+        <details><summary>What kinds of businesses do you work with?</summary><p>Any business that needs customers to find it and trust it online. So far that includes two restaurants, a café, a deli, a paletería, a gelato shop, and a cheesecake baker; a salon and spa; a massage collective; a makeup artist; an inn and a lodge; two contractors and a landscaper; a Realtor; a shore-fishing business; a clothing brand; an author; and a wine educator.</p></details>
         <details><summary>What exactly do you do?</summary><p>Web design and development, moving sites off other platforms, graphic design, copywriting, SEO, Google Ads, ongoing website care, testing and accessibility reviews, booking systems for lodging, and custom apps that replace paperwork. You can hire us for one piece or all of it.</p></details>
         <details><summary>Can you check a site I already have?</summary><p>Yes, whoever built it. We offer a free review, a full health review, and an accessibility review. <a href="/testing/">Here's what each one covers.</a></p></details>
         <details><summary>Can you build an app just for my staff?</summary><p>Yes. It runs in the web browser, so your team signs in from any phone or computer with nothing to install. Tell us what lives on paper or in spreadsheets now, and we'll suggest what to move first. <a href="#automation">JXR Constructors' productivity app</a> is one example.</p></details>
@@ -585,6 +619,6 @@
   </footer>
 </section>
 </main>
-<script src="js/main.js?v=8" defer></script>
+<script src="js/main.js?v=9" defer></script>
 </body>
 </html>
